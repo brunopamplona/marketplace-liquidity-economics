@@ -28,10 +28,12 @@ marketplace-liquidity-economics/
 ├── notebooks/
 │   ├── 01_two_sided_unit_economics.ipynb
 │   ├── 02_liquidity_analysis.ipynb
-│   └── 03_take_rate_optimization.ipynb
+│   ├── 03_take_rate_optimization.ipynb
+│   └── 04_landlord_cohort_analysis.ipynb
 ├── scripts/
 │   ├── generate_data.py      # Synthetic data generator
-│   └── build_notebooks.py    # Notebook builder (nbformat)
+│   ├── build_notebooks.py    # Notebook builder (NB01–03)
+│   └── build_nb04.py         # Notebook builder (NB04)
 ├── images/                   # All chart outputs (PNG)
 ├── requirements.txt
 └── README.md
@@ -98,6 +100,26 @@ Expected revenue uplift: **8–15% annualized** at optimal rates.
 
 ---
 
+### 04 — Landlord Cohort Analysis
+
+**Question:** Of the landlords who joined in a given month, how many are still active 1, 3, 6, 12 months later — and how much revenue did each cohort generate?
+
+**Key analyses:**
+- **Classic cohort retention heatmap:** retention % by entry cohort × months since joining
+- **Retention curves by entry quarter:** visualizes improvement (or deterioration) in cohort quality over time
+- **Kaplan-Meier survival analysis:** overall and broken down by acquisition channel
+- **M1/M3/M6/M12 retention by channel:** Referral vs Organic vs Paid Search vs Agent Partnership
+- **Cumulative LTV per landlord:** revenue generated per cohort member from Month 0 to Month 12
+- **Supply depth:** average active listings per surviving landlord (engagement quality, not just activity)
+
+**Key finding:** Month-1 retention is the leading indicator for long-term survival. Referral channel outperforms all others at M6. The cumulative LTV curve has a steep early slope (M0–M3) — justifying front-loaded onboarding investment.
+
+![Cohort Heatmap](images/04_cohort_heatmap.png)
+![Survival Curves](images/04_survival_curves.png)
+![Cumulative LTV](images/04_cumulative_ltv.png)
+
+---
+
 ## Setup & Reproduction
 
 ```bash
@@ -114,6 +136,7 @@ python scripts/build_notebooks.py
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_two_sided_unit_economics.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_liquidity_analysis.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/03_take_rate_optimization.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/04_landlord_cohort_analysis.ipynb
 ```
 
 ---
@@ -135,6 +158,11 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/03_take_rate_optim
 | Revenue-maximizing pricing | 03 |
 | Sensitivity analysis | 03 |
 | A/B experiment design for pricing | 03 |
+| Cohort retention heatmap | 04 |
+| Kaplan-Meier survival analysis | 04 |
+| M1/M3/M6/M12 retention by channel | 04 |
+| Cumulative LTV per cohort member | 04 |
+| Supply depth (listings per surviving landlord) | 04 |
 
 ---
 
